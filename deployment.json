@@ -1,0 +1,34 @@
+{
+  "name": "OrderLoom",
+  "version": "orderloom-1",
+  "network": "Stable Studionet",
+  "chainId": 61999,
+  "rpc": "https://studio.genlayer.com/api",
+  "explorer": "https://explorer-studio.genlayer.com",
+  "contract": "0x616878A688CB8DBa3E42eA390f2d236Da283C8a1",
+  "addressUrl": "https://explorer-studio.genlayer.com/address/0x616878A688CB8DBa3E42eA390f2d236Da283C8a1",
+  "source": "contract.py",
+  "schema": "schema.json",
+  "methods": {
+    "write": [
+      "create_space",
+      "register_change",
+      "analyze_plan",
+      "execute_plan"
+    ],
+    "view": [
+      "get_protocol",
+      "list_spaces",
+      "get_space"
+    ]
+  },
+  "limits": {
+    "maxSpaces": 128,
+    "maxStates": 256,
+    "maxChanges": 16,
+    "maxPlans": 16,
+    "planSize": [2, 3],
+    "maxProgramSteps": 4,
+    "operations": ["SET", "ADD", "MUL", "COPY", "SWAP"]
+  }
+}
