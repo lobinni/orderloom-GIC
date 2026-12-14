@@ -1,0 +1,130 @@
+{
+  "ctor": {
+    "params": [],
+    "kwparams": {}
+  },
+  "methods": {
+    "analyze_plan": {
+      "params": [
+        [
+          "sid",
+          "string"
+        ],
+        [
+          "expected_revision",
+          "int"
+        ],
+        [
+          "reference",
+          "string"
+        ],
+        [
+          "changes",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": false,
+      "ret": "string",
+      "payable": false
+    },
+    "create_space": {
+      "params": [
+        [
+          "reference",
+          "string"
+        ],
+        [
+          "domain",
+          "string"
+        ],
+        [
+          "initial",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": false,
+      "ret": "string",
+      "payable": false
+    },
+    "execute_plan": {
+      "params": [
+        [
+          "sid",
+          "string"
+        ],
+        [
+          "expected_revision",
+          "int"
+        ],
+        [
+          "reference",
+          "string"
+        ],
+        [
+          "binding",
+          "string"
+        ],
+        [
+          "order",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": false,
+      "ret": "string",
+      "payable": false
+    },
+    "get_protocol": {
+      "params": [],
+      "kwparams": {},
+      "readonly": true,
+      "ret": "string",
+      "payable": false
+    },
+    "get_space": {
+      "params": [
+        [
+          "sid",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": true,
+      "ret": "string",
+      "payable": false
+    },
+    "list_spaces": {
+      "params": [],
+      "kwparams": {},
+      "readonly": true,
+      "ret": "string",
+      "payable": false
+    },
+    "register_change": {
+      "params": [
+        [
+          "sid",
+          "string"
+        ],
+        [
+          "expected_revision",
+          "int"
+        ],
+        [
+          "reference",
+          "string"
+        ],
+        [
+          "instruction",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": false,
+      "ret": "string",
+      "payable": false
+    }
+  }
+}

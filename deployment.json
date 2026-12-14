@@ -1,0 +1,75 @@
+{
+  "name": "OrderLoom",
+  "version": "orderloom-1",
+  "network": "Stable Studionet",
+  "chainId": 61999,
+  "rpc": "https://studio.genlayer.com/api",
+  "explorer": "https://explorer-studio.genlayer.com",
+  "contract": "0x63C47dD169459B4119B75E9d0ede8a7256F5E26b",
+  "addressUrl": "https://explorer-studio.genlayer.com/address/0x63C47dD169459B4119B75E9d0ede8a7256F5E26b",
+  "deployTransaction": null,
+  "deployer": null,
+  "deployedExternally": true,
+  "deployTransactionNote": "Submitted outside this repository (GenLayer Studio or the genlayer CLI). Open the contract in GenLayer Explorer and follow its Contract creation transaction to recover the hash, then record it here.",
+  "source": "contract.py",
+  "sourceSha256": "722dfcf7f10144bbadbe320d6f8a8fd2db3ebfe9a0552545a9cea48e3af573c8",
+  "sourceVerifiedOnChain": true,
+  "sourceVerification": {
+    "method": "genlayer-js client.getContractCode(address) returns the submitted Python source as a plain string",
+    "onChainSha256Raw": "8abbab7b674935e0c905168f634fedd1d62b2fde92fccbdfcf14bc6f176679b2",
+    "onChainLineEndings": "CRLF (18415 bytes)",
+    "repositoryLineEndings": "LF (17991 bytes)",
+    "result": "identical after line-ending normalization; the normalized SHA-256 equals sourceSha256"
+  },
+  "schema": "schema.json",
+  "schemaVerifiedOnChain": true,
+  "updatedAt": "2026-12-13",
+  "fixes": [
+    {
+      "id": "space-size-liveness",
+      "severity": "critical",
+      "summary": "decode() rejects any JSON longer than JSON_LIMIT, but _save() could persist a larger accumulated space, permanently poisoning it.",
+      "before": "16 escape-heavy instructions crossed 60000 characters at change 15 (60261 bytes). From that point get_space and every later write failed with JSON_BOUNDS: the space was neither readable nor writable.",
+      "after": "persist() enforces JSON_LIMIT before the single storage assignment, so a write that would cross the boundary is refused as SPACE_TOO_LARGE and the previously stored space survives byte identical. The duplicate `quote` copy is no longer stored, which returns the documented caps to a single space: 16 changes + 16 plans + 16 executions measure 45747 bytes against a 60000 limit.",
+      "invariant": "every successful write leaves the space readable and writable; a refused write changes nothing — not the revision, not the current state, not a consumed ticket.",
+      "tests": "contracts/tests/test_storage.py"
+    }
+  ],
+  "limits": {
+    "jsonLimit": 60000,
+    "maxSpaces": 128,
+    "maxStates": 256,
+    "maxChanges": 16,
+    "maxPlans": 16,
+    "planSize": [2, 3],
+    "maxProgramSteps": 4,
+    "operations": ["SET", "ADD", "MUL", "COPY", "SWAP"]
+  },
+  "methods": {
+    "write": ["create_space", "register_change", "analyze_plan", "execute_plan"],
+    "view": ["get_protocol", "list_spaces", "get_space"]
+  },
+  "liveVerification": {
+    "read": "get_protocol returns version orderloom-1 and chain_id 61999",
+    "write": "create_space reached FINALIZED with execution outcome Accepted",
+    "state": "list_spaces returns 0x2ef6502fb6010d7c431819bf9d77c0d572b98e25:loom-lab at revision 0"
+  },
+  "notes": [
+    "The contract has no deploy-time administrator: each space owner is whoever calls create_space, so the console's signing key is independent of the deployer recorded here.",
+    "Redeploy with: node contracts/scripts/deploy.mjs --force",
+    "Fees are mandatory on Studionet; every write path estimates them with estimateTransactionFeesForWrite().",
+    "contracts/tests/test_deployment.py keeps this record honest: it re-hashes contract.py, re-checks the limits and method surface against the contract, and asserts that call.mjs and the console default to this address."
+  ],
+  "superseded": [
+    {
+      "contract": "0xb2782a4A5648E06433182AF07d298897747eA46D",
+      "addressUrl": "https://explorer-studio.genlayer.com/address/0xb2782a4A5648E06433182AF07d298897747eA46D",
+      "reason": "Carries the same corrected source but was replaced by the current deployment."
+    },
+    {
+      "contract": "0x616878A688CB8DBa3E42eA390f2d236Da283C8a1",
+      "addressUrl": "https://explorer-studio.genlayer.com/address/0x616878A688CB8DBa3E42eA390f2d236Da283C8a1",
+      "reason": "Runs the pre-fix source: _save() used pack() with no size check, so an accumulated space could exceed what decode() accepts and become permanently unreadable (JSON_BOUNDS). Do not write to it."
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "space": {
+    "reference": "sample-loom",
+    "initial": [0, 0, 0]
+  },
+  "dimensions": [
+    {
+      "key": "threads",
+      "description": "Number of parallel weave threads.",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "key": "tension",
+      "description": "Thread tension level.",
+      "min": 0,
+      "max": 2
+    },
+    {
+      "key": "dye",
+      "description": "Dye batch flag, zero off and one on.",
+      "min": 0,
+      "max": 1
+    }
+  ],
+  "changes": [
+    {
+      "ref": "set-threads",
+      "instruction": "Set threads to 3.",
+      "status": "KNOWN",
+      "program": [{ "op": "SET", "target": "threads", "value": 3, "source": "" }]
+    },
+    {
+      "ref": "raise-threads",
+      "instruction": "Add 1 to threads.",
+      "status": "KNOWN",
+      "program": [{ "op": "ADD", "target": "threads", "value": 1, "source": "" }]
+    },
+    {
+      "ref": "set-tension",
+      "instruction": "Set tension to 2.",
+      "status": "KNOWN",
+      "program": [{ "op": "SET", "target": "tension", "value": 2, "source": "" }]
+    },
+    {
+      "ref": "raise-tension",
+      "instruction": "Add 1 to tension.",
+      "status": "KNOWN",
+      "program": [{ "op": "ADD", "target": "tension", "value": 1, "source": "" }]
+    },
+    {
+      "ref": "set-dye",
+      "instruction": "Set dye to 1.",
+      "status": "KNOWN",
+      "program": [{ "op": "SET", "target": "dye", "value": 1, "source": "" }]
+    },
+    {
+      "ref": "copy-tension",
+      "instruction": "Copy the current tension value into dye.",
+      "status": "KNOWN",
+      "program": [{ "op": "COPY", "target": "dye", "value": 0, "source": "tension" }]
+    },
+    {
+      "ref": "swap-td",
+      "instruction": "Swap the tension and dye values.",
+      "status": "KNOWN",
+      "program": [{ "op": "SWAP", "target": "tension", "value": 0, "source": "dye" }]
+    },
+    {
+      "ref": "double-threads",
+      "instruction": "Double the thread count.",
+      "status": "KNOWN",
+      "program": [{ "op": "MUL", "target": "threads", "value": 2, "source": "" }]
+    },
+    {
+      "ref": "oversize",
+      "instruction": "Set threads to 9.",
+      "status": "KNOWN",
+      "program": [{ "op": "SET", "target": "threads", "value": 9, "source": "" }]
+    },
+    {
+      "ref": "vague-edit",
+      "instruction": "Optimize the loom for maximum speed.",
+      "status": "UNKNOWN",
+      "program": []
+    }
+  ],
+  "plans": [
+    {
+      "ref": "flat",
+      "changes": ["set-tension", "set-dye"],
+      "expected": "TOTAL_CONFLUENT"
+    },
+    {
+      "ref": "bump",
+      "changes": ["raise-threads", "raise-tension"],
+      "expected": "PARTIAL_CONFLUENT"
+    },
+    {
+      "ref": "race",
+      "changes": ["set-threads", "raise-threads"],
+      "expected": "CONFLICT"
+    },
+    {
+      "ref": "dead-plan",
+      "changes": ["oversize", "raise-threads"],
+      "expected": "NO_COMMON_SUCCESS"
+    },
+    {
+      "ref": "triple",
+      "changes": ["set-threads", "set-tension", "set-dye"],
+      "expected": "TOTAL_CONFLUENT"
+    },
+    {
+      "ref": "blocked-unknown",
+      "changes": ["vague-edit", "set-dye"],
+      "expected_error": "UNCOMPILED_CHANGE"
+    }
+  ],
+  "executions": [
+    {
+      "plan": "flat",
+      "order": ["set-dye", "set-tension"],
+      "expected_current": [0, 2, 1]
+    },
+    {
+      "plan": "flat",
+      "order": ["set-tension", "set-dye"],
+      "expected_error": "PLAN_CONSUMED"
+    },
+    {
+      "plan": "race",
+      "order": ["set-threads", "raise-threads"],
+      "expected_error": "UNSAFE_ORDER"
+    },
+    {
+      "plan": "bump",
+      "order": ["raise-threads", "raise-tension"],
+      "expected_error": "CURRENT_STATE_REJECTED"
+    },
+    {
+      "plan": "triple",
+      "order": ["set-dye", "set-threads", "set-tension"],
+      "expected_current": [3, 2, 1]
+    }
+  ]
+}
