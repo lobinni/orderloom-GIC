@@ -46,8 +46,6 @@ Fixed and updated in this release:
   (source↔deployment verification, superseded table), `TESTING.md` (both new suites),
   `ARCHITECTURE-COMPARISON.md` (storage-bound difference).
 
-Full repository changelog: [`../README.md`](../README.md).
-
 ## Layout
 
 ```
